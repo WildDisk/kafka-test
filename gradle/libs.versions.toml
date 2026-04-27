@@ -1,0 +1,15 @@
+[versions]
+kotlin = "2.3.20"
+ktor = "3.4.1"
+logback = "1.5.21"
+kafka = "3.9.1"
+
+[libraries]
+flaxoos-ktorServerKafka = { module = "io.github.flaxoos:ktor-server-kafka", version = "2.2.1" }
+ kafka-clients = { module = "org.apache.kafka:kafka-clients", version.ref = "kafka" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+ktor = { id = "io.ktor.plugin", version.ref = "ktor" }

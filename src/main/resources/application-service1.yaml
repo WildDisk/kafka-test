@@ -1,0 +1,17 @@
+service:
+  name: "$SERVICE_NAME:service-1"
+
+ktor:
+  deployment:
+    port: "$PORT:8080"
+  application:
+    modules:
+      - ru.wilddisk.BidirectionalServiceKt.configureBidirectionalService
+
+kafka:
+  enabled: "$KAFKA_ENABLED:true"
+  bootstrapServers: "$KAFKA_BOOTSTRAP_SERVERS:localhost:9092"
+  incomingTopic: "$KAFKA_INCOMING_TOPIC:service2-to-service1"
+  outgoingTopic: "$KAFKA_OUTGOING_TOPIC:service1-to-service2"
+  consumerGroup: "$KAFKA_CONSUMER_GROUP:service-1-group"
+  clientId: "$KAFKA_CLIENT_ID:service-1-client"
