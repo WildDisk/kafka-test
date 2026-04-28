@@ -24,9 +24,11 @@ services:
       retries: 10
 
   service1:
+    platform: linux/amd64
     build:
       context: .
       dockerfile: Dockerfile
+    image: wilddisk/kafka-test-service1:latest
     container_name: service-1
     depends_on:
       kafka:
@@ -38,9 +40,11 @@ services:
       - "8080:8080"
 
   service2:
+    platform: linux/amd64
     build:
       context: .
       dockerfile: Dockerfile
+    image: wilddisk/kafka-test-service2:latest
     container_name: service-2
     depends_on:
       kafka:
