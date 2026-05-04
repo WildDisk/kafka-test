@@ -23,7 +23,7 @@ fun Application.configureBidirectionalService() {
                 Kafka: ${config.bootstrapServers}
                 Incoming topic: ${config.incomingTopic}
                 Outgoing topic: ${config.outgoingTopic}
-                POST /messages/send?message=hello&key=msg-1
+                POST /messages/send?key=order-1&message=hello-1"
                 GET /messages/received
                 """.trimIndent()
             )

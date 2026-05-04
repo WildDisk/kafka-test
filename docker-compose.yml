@@ -56,9 +56,11 @@ services:
       - "8082:8082"
 
   service1-worker:
+    platform: linux/amd64
     build:
       context: .
       dockerfile: Dockerfile
+    image: wilddisk/kafka-test-service1-worker:latest
     depends_on:
       kafka:
         condition: service_healthy
@@ -69,9 +71,11 @@ services:
       - partitions-demo
 
   service2-worker:
+    platform: linux/amd64
     build:
       context: .
       dockerfile: Dockerfile
+    image: wilddisk/kafka-test-service2-worker:latest
     depends_on:
       kafka:
         condition: service_healthy
